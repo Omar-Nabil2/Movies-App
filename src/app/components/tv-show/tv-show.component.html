@@ -2,7 +2,7 @@
   <nav aria-label="..." class="pt-4 d-flex justify-content-center">
     <ul class="pagination">
       <li class="page-item" *ngFor="let page of pages"><a (click)="getTrendingMovies('tv', page)"
-          class="page-link">{{page}}</a></li>
+          class="page-link ele">{{page}}</a></li>
     </ul>
   </nav>
   <input [(ngModel)]="search" type="text"

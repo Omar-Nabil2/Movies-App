@@ -23,19 +23,21 @@ export class LoginComponent {
     })
   }
   handleLogin(loginForm:FormGroup):void {
+    this.isLoading = true;
+    this.error = '';
     this._AuthService.login(loginForm.value).subscribe({
       next: (response) => {
-        this.isLoading = true;
         if(response.message === 'success') {
           this._Router.navigate(['/home']);
-          this.isLoading = false;
-          localStorage.setItem('userToken', response.token);
-          this._AuthService.saveUser();
         }else {
           this.error = response.message;
         }
+        this.isLoading = false;
       },
-      error: (err) => {console.log(err);}
+      error: (err) => {
+        this.error = err.error?.message || 'Login failed';
+        this.isLoading = false;
+      }
     })
   }
 }

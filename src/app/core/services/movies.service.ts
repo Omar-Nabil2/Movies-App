@@ -15,6 +15,12 @@ export class MoviesService {
   getTrendingPeople(): Observable<any> {
     return this._HttpClient.get('https://api.themoviedb.org/3/trending/person/week?api_key=28b7f8d9778dfbf80396137b3831b2ce');
   }
+  getPopularPeople(page: Number = 1): Observable<any> {
+    return this._HttpClient.get(`https://api.themoviedb.org/3/person/popular?api_key=28b7f8d9778dfbf80396137b3831b2ce&&page=${page}`);
+  }
+  getMovieProviders(): Observable<any> {
+    return this._HttpClient.get('https://api.themoviedb.org/3/watch/providers/movie?api_key=28b7f8d9778dfbf80396137b3831b2ce');
+  }
   getDetailsMovie(id: string, type: string): Observable<any> {
     return this._HttpClient.get(`https://api.themoviedb.org/3/${type}/${id}?api_key=28b7f8d9778dfbf80396137b3831b2ce`);
   }

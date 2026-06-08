@@ -18,3 +18,19 @@ body {
 .item {
   cursor: pointer;
 }
+
+.pagination .page-link {
+  color: white;
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, .65);
+  cursor: pointer;
+  transition: all .3s;
+}
+
+.pagination .page-link:hover,
+.pagination .page-link:focus {
+  color: black;
+  background-color: white;
+  border-color: white;
+  box-shadow: none;
+}

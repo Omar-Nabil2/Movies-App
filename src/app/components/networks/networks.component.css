@@ -1,0 +1,15 @@
+.provider-card {
+  border: 1px solid var(--borderColor);
+  border-radius: 8px;
+}
+
+.page-link {
+  cursor: pointer;
+}
+
+.provider-logo {
+  width: 82px;
+  height: 82px;
+  border-radius: 8px;
+  object-fit: cover;
+}

@@ -14,15 +14,33 @@
           <a class="nav-link" routerLink="/movies" routerLinkActive="active">Movies</a>
         </li>
         <li class="nav-item">
+          <a class="nav-link" routerLink="/now-playing" routerLinkActive="active">Now Playing</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/upcoming" routerLinkActive="active">Upcoming</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/top-rated" routerLinkActive="active">Top Rated</a>
+        </li>
+        <li class="nav-item">
           <a class="nav-link" routerLink="/tvShow" routerLinkActive="active">Tv show</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/people" routerLinkActive="active">People</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/network" routerLinkActive="active">Networks</a>
         </li>
       </ul>
 
       <div class=" d-flex align-items-center flex-column flex-lg-row ms-auto">
 
-        <ul class="list-unstyled d-flex mb-0  navbar-nav">
+        <ul class="list-unstyled d-flex mb-0  navbar-nav" *ngIf="!isLogin">
           <li><a class="nav-link" routerLink="/register" >Register</a></li>
           <li><a class="nav-link" routerLink="/login" >Login</a></li>
+        </ul>
+        <ul class="list-unstyled d-flex mb-0  navbar-nav" *ngIf="isLogin">
+          <li><button class="nav-link btn btn-link text-white" type="button" (click)="logout()">Logout</button></li>
         </ul>
       </div>
 

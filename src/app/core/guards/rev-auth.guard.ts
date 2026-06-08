@@ -6,9 +6,9 @@ export const revAuthGuard: CanActivateFn = (route, state) => {
   let router = inject(Router);
   let auth = inject(AuthService);
   if(auth.userData.getValue().iat !== 0) {
+    router.navigate(['/home']);
     return false;
   } else {
-    router.navigate(['/login']);
     return true;
   }
 };

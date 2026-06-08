@@ -16,11 +16,14 @@ import { MovieDetailsComponent } from './components/movie-details/movie-details.
 import { MoviesComponent } from './components/movies/movies.component';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { NetworksComponent } from './components/networks/networks.component';
+import { NowPlayingComponent } from './components/now-playing/now-playing.component';
 import { NotfoundComponent } from './components/notfound/notfound.component';
 import { PeopleComponent } from './components/people/people.component';
 import { RegisterComponent } from './components/register/register.component';
 import { SliderComponent } from './components/slider/slider.component';
+import { TopRatedComponent } from './components/top-rated/top-rated.component';
 import { TvShowComponent } from './components/tv-show/tv-show.component';
+import { UpcomingComponent } from './components/upcoming/upcoming.component';
 import { LoadingInterceptor } from './core/loading.interceptor';
 import { OverviewPipe } from './core/pipes/overview.pipe';
 import { SearchTvPipe } from './core/pipes/search-tv.pipe';
@@ -43,7 +46,10 @@ import { SearchPipe } from './core/pipes/searchMovie.pipe';
     OverviewPipe,
     SearchPipe,
     SearchTvPipe,
-    SliderComponent
+    SliderComponent,
+    NowPlayingComponent,
+    UpcomingComponent,
+    TopRatedComponent
   ],
   imports: [
     BrowserModule,

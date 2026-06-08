@@ -26,17 +26,20 @@ export class RegisterComponent implements OnInit {
     })
   }
   handleRegister(registerForm:FormGroup):void {
+    this.isLoading = true;
+    this.error = '';
     this._AuthService.register(registerForm.value).subscribe({
       next: (response) => {
-        this.isLoading = true;
         if(response.message === 'success') {
           this._Router.navigate(['/login']);
-          this.isLoading = false;
         } else {
           this.error = response.message;
         }
+        this.isLoading = false;
       },
-      error: (err) => {console.log(err);
+      error: (err) => {
+        this.error = err.error?.message || 'Registration failed';
+        this.isLoading = false;
       }
     })
   }

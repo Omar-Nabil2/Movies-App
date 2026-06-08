@@ -6,17 +6,24 @@ import { LoginComponent } from './components/login/login.component';
 import { MovieDetailsComponent } from './components/movie-details/movie-details.component';
 import { MoviesComponent } from './components/movies/movies.component';
 import { NetworksComponent } from './components/networks/networks.component';
+import { NowPlayingComponent } from './components/now-playing/now-playing.component';
 import { NotfoundComponent } from './components/notfound/notfound.component';
 import { PeopleComponent } from './components/people/people.component';
 import { RegisterComponent } from './components/register/register.component';
+import { TopRatedComponent } from './components/top-rated/top-rated.component';
 import { TvShowComponent } from './components/tv-show/tv-show.component';
+import { UpcomingComponent } from './components/upcoming/upcoming.component';
+import { revAuthGuard } from './core/guards/rev-auth.guard';
 
 const routes: Routes = [
   {path:"", redirectTo:'home', pathMatch:'full'},
   {path:"home", component:HomeComponent},
-  {path:"register",component:RegisterComponent},
-  {path:"login", component:LoginComponent},
+  {path:"register",component:RegisterComponent, canActivate:[revAuthGuard]},
+  {path:"login", component:LoginComponent, canActivate:[revAuthGuard]},
   {path:"movies", component:MoviesComponent},
+  {path:"now-playing", component:NowPlayingComponent},
+  {path:"upcoming", component:UpcomingComponent},
+  {path:"top-rated", component:TopRatedComponent},
   {path:"tvShow", component:TvShowComponent},
   {path:"people", component:PeopleComponent},
   {path:"about", component:AboutComponent},
